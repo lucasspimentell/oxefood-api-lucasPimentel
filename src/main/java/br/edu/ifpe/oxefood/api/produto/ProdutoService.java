@@ -22,7 +22,7 @@ public class ProdutoService {
     }
 
     public Produto build(ProdutoDTO dto) {
-
+        System.out.println("ID da categoria que o Front-end enviou: " + dto.getIdCategoria());
          Produto produto = null;
 
       if (dto.getId() == null) { //Montado para o cadastro
@@ -33,7 +33,7 @@ public class ProdutoService {
 
          produto = repository.findById(dto.getId()).get();
       }
-         produto.setCategoria(categoriaProdutoRepository.findById(dto.getIdCategoria()).get());
+        produto.setCategoria(categoriaProdutoRepository.findById(dto.getIdCategoria()).get());
         produto.setCodigo(dto.getCodigo());
         produto.setTitulo(dto.getTitulo());
         produto.setDescricao(dto.getDescricao());
